@@ -3,289 +3,255 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171516">
-<title>Martha Meyhardjoe | Personal Space</title>
-<meta name="description" content="Connect with Martha Meyhardjoe. Explore social media, collaborations and favorite finds.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171515">
+<title>Martha Meyhardjoe — Official Personal Space</title>
+<meta name="description" content="The personal world of Martha Meyhardjoe. Fashion, lifestyle, photography and creative moments.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
 :root {
-  --bg: #171516;
-  --card: #242122;
-  --gold: #c8a77d;
-  --cream: #f1e5da;
-  --muted: #a99a91;
+  --bg:#171515;
+  --panel:#211e1d;
+  --cream:#eee5dc;
+  --gold:#c9a77e;
+  --muted:#a69a91;
+  --line:rgba(201,167,126,.2);
 }
-
-* { box-sizing: border-box; }
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 0%, #49352f 0%, transparent 55%),
-    var(--bg);
-  color: var(--cream);
-  font-family: 'DM Sans', sans-serif;
-  display: flex;
-  justify-content: center;
-  padding: 45px 20px;
+  margin:0;background:var(--bg);color:var(--cream);
+  font-family:'DM Sans',sans-serif;font-weight:300;
 }
-
-.container {
-  width: 100%;
-  max-width: 490px;
-  animation: appear 1s ease both;
+a {color:inherit;text-decoration:none}
+.container {max-width:1120px;margin:auto;padding:0 30px}
+nav {
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
 }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+.brand {font-family:'Cormorant Garamond';font-size:27px;letter-spacing:1px}
+.brand span {color:var(--gold)}
+.nav-links {display:flex;gap:30px;font-size:11px;letter-spacing:2px}
+.nav-links a:hover {color:var(--gold)}
+.hero {
+  min-height:650px;display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:65px;padding:75px 0;
 }
-
-.profile {
-  text-align: center;
-  padding: 25px 10px 30px;
+.eyebrow {font-size:10px;letter-spacing:4px;color:var(--gold)}
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(58px,7vw,91px);
+  font-weight:400;line-height:.94;margin:25px 0;
 }
-
-.avatar {
-  width: 116px;
-  height: 116px;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  padding: 5px;
-  margin: auto auto 20px;
-  background: linear-gradient(135deg,#d8bda6,#6f5147);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 54px;
-  color: #211817;
-  overflow: hidden;
+.hero h1 em {color:var(--gold);font-weight:400}
+.hero p {max-width:410px;color:var(--muted);line-height:2;font-size:13px}
+.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn {
+  padding:14px 23px;border:1px solid var(--gold);
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  transition:.3s;
 }
-
-/* Jika ingin menggunakan foto, ganti isi avatar
-   dengan: <img src="profile.jpg" alt="Martha"> */
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
+.btn.primary {background:var(--gold);color:#201a16}
+.btn:hover {background:var(--cream);color:#171515;border-color:var(--cream)}
+.photo-frame {
+  height:540px;position:relative;background:#302522;
+  border:1px solid var(--line);padding:9px;
 }
-
-h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-  font-size: 43px;
-  line-height: 1;
-  margin: 0 0 12px;
-  color: #f4e9df;
+.photo-frame img {width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.photo-frame .fallback {
+  display:none;position:absolute;inset:9px;
+  align-items:center;justify-content:center;
+  flex-direction:column;background:#352a27;
+  font-family:'Cormorant Garamond';font-size:90px;color:var(--gold);
 }
-
-.subtitle {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+.photo-frame img:not([src]),.photo-frame img[src=""] {display:none}
+.photo-frame .fallback.show {display:flex}
+.photo-caption {
+  position:absolute;bottom:25px;right:-22px;
+  background:#24201f;padding:17px 24px;
+  border:1px solid var(--line);font-family:'Cormorant Garamond';
+  font-size:19px;font-style:italic;
 }
-
-.description {
-  max-width: 330px;
-  margin: 18px auto 0;
-  color: #bdb0a8;
-  font-size: 13px;
-  line-height: 1.8;
-  font-weight: 300;
+.section {padding:85px 0;border-top:1px solid var(--line)}
+.section-heading {text-align:center;margin-bottom:45px}
+.section-heading h2 {
+  font-family:'Cormorant Garamond';font-size:48px;
+  font-weight:400;margin:12px 0;
 }
-
-.section-label {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--gold);
-  margin: 10px 0 16px 4px;
+.section-heading p {color:var(--muted);font-size:12px}
+.about {
+  max-width:670px;margin:auto;text-align:center;
+  line-height:2.2;color:#bdb0a7;font-size:14px;
 }
-
-.links {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.gallery {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
 }
-
-.link-card {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: var(--cream);
-  background: rgba(255,255,255,.045);
-  border: 1px solid rgba(200,167,125,.18);
-  border-radius: 12px;
-  padding: 17px 19px;
-  transition: .3s ease;
-  backdrop-filter: blur(10px);
+.gallery-item {
+  min-height:300px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#49352f,#211d1c);
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
 }
-
-.link-card:hover {
-  background: rgba(200,167,125,.12);
-  border-color: var(--gold);
-  transform: translateY(-3px);
+.gallery-item img {width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.gallery-item span {
+  position:absolute;bottom:18px;left:18px;
+  font-family:'Cormorant Garamond';font-size:24px;
+  text-shadow:0 2px 8px #000;
 }
-
-.link-icon {
-  width: 43px;
-  height: 43px;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: rgba(200,167,125,.12);
-  color: var(--gold);
-  font-size: 19px;
-  margin-right: 15px;
+.social-grid {
+  display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
 }
-
-.link-info { flex: 1; }
-
-.link-title {
-  font-size: 14px;
-  font-weight: 500;
+.social-card {
+  background:var(--panel);border:1px solid var(--line);
+  display:flex;align-items:center;padding:22px;
+  transition:.3s;gap:18px;
 }
-
-.link-desc {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 4px;
+.social-card:hover {border-color:var(--gold);transform:translateY(-3px)}
+.social-card i {font-size:23px;color:var(--gold);width:30px;text-align:center}
+.social-card div {flex:1}
+.social-card strong {font-size:13px;font-weight:500}
+.social-card small {display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.social-card .arrow {color:var(--gold);font-size:12px}
+footer {
+  border-top:1px solid var(--line);padding:35px 0;
+  text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;
 }
-
-.arrow {
-  color: var(--gold);
-  font-size: 13px;
+footer span {color:var(--gold)}
+@media(max-width:750px) {
+  .container {padding:0 20px}
+  .nav-links {gap:13px;font-size:9px}
+  .brand {font-size:23px}
+  .hero {grid-template-columns:1fr;gap:35px;padding:55px 0}
+  .photo-frame {height:440px;max-width:430px;width:100%;margin:auto}
+  .photo-caption {right:-5px}
+  .gallery {grid-template-columns:repeat(2,1fr)}
+  .gallery-item {min-height:220px}
+  .social-grid {grid-template-columns:1fr}
+  .section {padding:65px 0}
 }
-
-.footer {
-  text-align: center;
-  margin-top: 38px;
-  color: #81736c;
-  font-size: 10px;
-  letter-spacing: 2px;
-  line-height: 2;
-}
-
-.footer span {
-  color: var(--gold);
-}
-
-@media(max-width:480px) {
-  body { padding: 25px 18px; }
-  h1 { font-size: 38px; }
+@media(max-width:380px) {
+  .nav-links {gap:8px}
+  .nav-links a {letter-spacing:0}
+  .gallery-item {min-height:170px}
 }
 </style>
 </head>
 
 <body>
-<main class="container">
+<div class="container">
 
-  <header class="profile">
+<nav>
+  <a class="brand" href="#">Martha<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">ABOUT</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#connect">CONNECT</a>
+  </div>
+</nav>
 
-    <div class="avatar">
-      M
-    </div>
-
-    <h1>Martha Meyhardjoe</h1>
-
-    <div class="subtitle">
-      Personal Space · Creative Journey
-    </div>
-
-    <p class="description">
-      A little space to connect, explore and discover my world.
-      Thank you for being here.
+<header class="hero">
+  <div>
+    <div class="eyebrow">WELCOME TO MY PERSONAL SPACE</div>
+    <h1>Martha<br><em>Meyhardjoe.</em></h1>
+    <p>
+      A collection of moments, stories, style and little things
+      that make life beautiful. Explore my world and let's connect.
     </p>
+    <div class="actions">
+      <a href="#gallery" class="btn primary">Explore Gallery ↗</a>
+      <a href="#connect" class="btn">Get in Touch</a>
+    </div>
+  </div>
 
-  </header>
+  <div class="photo-frame">
+    <img src="profile.png" alt="Martha Meyhardjoe"
+      onerror="this.style.display='none';this.nextElementSibling.classList.add('show')">
+    <div class="fallback">M<span style="font-size:12px;letter-spacing:4px">MARTHA</span></div>
+    <div class="photo-caption">@marthamey.13</div>
+  </div>
+</header>
 
-  <div class="section-label">LET'S CONNECT</div>
+<section class="section" id="about">
+  <div class="section-heading">
+    <div class="eyebrow">A LITTLE INTRODUCTION</div>
+    <h2>Behind the Moments</h2>
+  </div>
+  <div class="about">
+    Welcome to my little corner of the internet.
+    A personal space where I share my favorite moments,
+    photography, fashion inspiration and creative discoveries.
+    <br><br>
+    Thank you for stopping by. Make yourself at home.
+  </div>
+</section>
 
-  <section class="links">
+<section class="section" id="gallery">
+  <div class="section-heading">
+    <div class="eyebrow">VISUAL DIARY</div>
+    <h2>Selected Moments</h2>
+    <p>A glimpse into my world.</p>
+  </div>
 
-    <a class="link-card"
-       href="https://www.instagram.com/marthamey.13/"
-       target="_blank" rel="noopener noreferrer">
-      <div class="link-icon">
-        <i class="fa-brands fa-instagram"></i>
-      </div>
-      <div class="link-info">
-        <div class="link-title">Instagram</div>
-        <div class="link-desc">Follow my daily stories & moments</div>
-      </div>
+  <div class="gallery">
+    <div class="gallery-item"><span>Portraits</span></div>
+    <div class="gallery-item"><span>Fashion</span></div>
+    <div class="gallery-item"><span>Lifestyle</span></div>
+  </div>
+</section>
+
+<section class="section" id="connect">
+  <div class="section-heading">
+    <div class="eyebrow">FIND ME ONLINE</div>
+    <h2>Let's Connect</h2>
+    <p>Follow my journey and discover more.</p>
+  </div>
+
+  <div class="social-grid">
+
+    <a class="social-card" href="https://instagram.com/marthamey.13" target="_blank" rel="noopener">
+      <i class="fa-brands fa-instagram"></i>
+      <div><strong>Instagram</strong><small>@marthamey.13</small></div>
       <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
     </a>
 
-    <a class="link-card"
-       href="https://www.facebook.com/USERNAME"
-       target="_blank" rel="noopener noreferrer">
-      <div class="link-icon">
-        <i class="fa-brands fa-facebook-f"></i>
-      </div>
-      <div class="link-info">
-        <div class="link-title">Facebook</div>
-        <div class="link-desc">Connect with me on Facebook</div>
-      </div>
+    <a class="social-card" href="https://facebook.com/USERNAME" target="_blank" rel="noopener">
+      <i class="fa-brands fa-facebook-f"></i>
+      <div><strong>Facebook</strong><small>Connect with me</small></div>
       <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
     </a>
 
-    <a class="link-card"
-       href="https://shopee.co.id/USERNAME"
-       target="_blank" rel="noopener noreferrer">
-      <div class="link-icon">
-        <i class="fa-solid fa-bag-shopping"></i>
-      </div>
-      <div class="link-info">
-        <div class="link-title">Shopee Affiliate</div>
-        <div class="link-desc">My favorite finds & recommendations</div>
-      </div>
+    <a class="social-card" href="https://shopee.co.id/USERNAME" target="_blank" rel="noopener">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <div><strong>Shopee Affiliate</strong><small>My favorite finds</small></div>
       <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
     </a>
 
-    <a class="link-card"
-       href="mailto:YOUR_EMAIL@example.com">
-      <div class="link-icon">
-        <i class="fa-regular fa-envelope"></i>
-      </div>
-      <div class="link-info">
-        <div class="link-title">Email Me</div>
-        <div class="link-desc">Business inquiries & collaborations</div>
-      </div>
+    <a class="social-card" href="mailto:YOUR_EMAIL@example.com">
+      <i class="fa-regular fa-envelope"></i>
+      <div><strong>Email</strong><small>Business & collaborations</small></div>
       <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
     </a>
 
-    <a class="link-card"
-       href="https://wa.me/62XXXXXXXXXX"
-       target="_blank" rel="noopener noreferrer">
-      <div class="link-icon">
-        <i class="fa-brands fa-whatsapp"></i>
-      </div>
-      <div class="link-info">
-        <div class="link-title">WhatsApp</div>
-        <div class="link-desc">Let's get in touch</div>
-      </div>
+    <a class="social-card" href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i>
+      <div><strong>WhatsApp</strong><small>Let's talk</small></div>
       <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
     </a>
 
-  </section>
+  </div>
+</section>
 
-  <footer class="footer">
-    <span>✦</span> MARTHA MEYHARDJOE <span>✦</span>
-    <br>
-    © 2026 · ALL RIGHTS RESERVED
-  </footer>
+<footer>
+  <span>✦</span> MARTHA MEYHARDJOE <span>✦</span>
+  <br><br>
+  © 2026 · ALL RIGHTS RESERVED
+</footer>
 
-</main>
+</div>
 </body>
 </html>
